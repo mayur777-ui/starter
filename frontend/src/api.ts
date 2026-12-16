@@ -1,19 +1,17 @@
-export type Note = {
-  id: number;
-  title: string;
-  summary: string;
-  mode: string;
-  created: string;
-};
-export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+export async function api<T = void>(
+  path: string,
+  init?: RequestInit,
+): Promise<T> {
   const res = await fetch("/api/" + path, init);
-  const data = await res.json().catch(() => null);
-  if (!res.ok || data === null)
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    const detail = data?.detail;
     throw new Error(
-      typeof data?.detail === "string"
-        ? data.detail
-        : (data?.detail?.[0]?.msg ??
-            "Cannot reach the API. Check the backend and refresh."),
+      typeof detail === "string"
+        ? detail
+        : (detail?.[0]?.msg ?? "Request failed. Check the backend and retry."),
     );
-  return data;
+  }
+  if (res.status === 204 || res.status === 205) return undefined as T;
+  return res.json();
 }

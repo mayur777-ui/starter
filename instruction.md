@@ -4,13 +4,13 @@ Start with the smallest change that satisfies the brief. Paths are relative to t
 
 | Need | Where to work |
 | --- | --- |
-| New screen | Replace Folio's notes controls and initial fetches in `frontend/src/main.tsx`. Keep the React mount. Update the title in `frontend/index.html` and reuse `frontend/src/style.css`. |
-| API call | Keep `api<T>` in `frontend/src/api.ts`. Replace the Note type as needed. Pass a path such as `slots` to reach `/api/slots`. The helper expects a JSON response. |
-| Server behavior | Under `backend/app/`, define inputs in `schemas.py` and endpoints in `routes.py`. The router already supplies /api. Keep startup in `main.py`. |
-| Persistence | Reuse `backend/app/database.py` for parameterized SQL. Set up tables in the lifespan hook. Preserve existing data. CREATE TABLE IF NOT EXISTS does not migrate old tables. |
-| Uploads or AI | Inspect `backend/app/documents.py` and `ai.py`. The sample AI function returns a summary. Adapt the prompt and validated response schema together for other outputs. |
+| New screen | Point the import in `frontend/src/main.tsx` at your own App. Folio's editor and list live in `frontend/src/folio/`. Update `frontend/index.html` and reuse `frontend/src/style.css`. |
+| API call | Use `api<T>("slots")` from `frontend/src/api.ts` for JSON at /api/slots. Use `api<void>` for 204 or 205. Use fetch directly for streams and downloads. |
+| Server behavior | Add routes to `backend/app/routes.py` under its existing /api prefix. Keep small request models near their handlers. Register separate feature routers in `main.py` only when needed. |
+| Persistence | Use `connection()` from `backend/app/database.py` and parameterized SQL. Own table setup in the feature router. Preserve existing data. |
+| Uploads or AI | Reuse `extract` in `backend/app/documents.py` for readable previews. Use `generate_text(prompt, text)` or `generate_structured(prompt, text, Model)` from `ai.py`. Keep the instructions and schema specific to the task. |
 
-When dropping notes, remove its handlers and database initializer together. Check for stale sample labels. Leave unrelated code alone.
+For a different domain, follow the [Folio removal steps](README.md#replace-folio). Leave unrelated code alone.
 
 ## Design and code review
 
