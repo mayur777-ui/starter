@@ -22,6 +22,10 @@ Support text PDFs up to 30 pages, UTF-8 TXT and CSV. Limit processing to 5 MB an
 
 Keep feature-specific routes, models, services and SQL separate under backend/app/. Initialize the sample table once during application startup. This adds small modules but lets a new prototype replace the sample without rewriting connection handling. The root npm scripts select a repository-local virtual environment. Keep Python dependencies in backend/requirements.txt and include them from the root file to avoid maintaining duplicate lists.
 
+## 006 · Flat application modules — accepted
+
+Refines 005. Keep the five endpoints in routes.py and the SQLite helpers in database.py. Use direct imports so a reader can trace each dependency. Empty package markers preserve regular package imports and root unittest discovery. Split modules into subpackages when separate features need independent routes or storage.
+
 ## Adding decisions
 
 Record a choice here only if it changes how future contributors should build or run the project. Use one short entry with the next number, choice, reason, tradeoff and when to reconsider. Reference any decision it replaces.

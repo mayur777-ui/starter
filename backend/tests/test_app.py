@@ -7,8 +7,9 @@ import httpx
 import pymupdf
 from fastapi.testclient import TestClient
 
-from backend.app.core import config
+from backend.app import config
 from backend.app.main import create_app
+
 note = {"title": "Brief", "text": "a" * 401}
 
 
@@ -20,7 +21,7 @@ class Tests(unittest.TestCase):
         self.client = self.enterContext(TestClient(create_app()))
 
     def test_local(self):
-        with patch("backend.app.services.ai.httpx.post") as outbound:
+        with patch("backend.app.ai.httpx.post") as outbound:
             saved = self.client.post("/api/notes", json=note).json()
             outbound.assert_not_called()
         self.assertEqual(saved["summary"], "a" * 320)
@@ -51,7 +52,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/notes", json=dict(note, ai=True)).status_code, 503)
 
     @patch.dict("os.environ", {"AI_KEY":"test", "AI_URL":"https://example.invalid", "AI_MODEL":"test"})
-    @patch("backend.app.services.ai.httpx.post")
+    @patch("backend.app.ai.httpx.post")
     def test_provider(self, post):
         post.return_value.json.return_value = {"choices":[{"message":{"content":'{"summary":"ok"}'}}]}
         self.assertEqual(self.client.post("/api/notes", json=dict(note, ai=True)).json()["summary"], "ok")

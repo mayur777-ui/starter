@@ -2,8 +2,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from .api import documents, notes
-from .db.notes import initialize
+from .database import initialize
+from .routes import router
 
 
 @asynccontextmanager
@@ -14,8 +14,7 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     app = FastAPI(title="Folio", lifespan=lifespan)
-    app.include_router(documents.router, prefix="/api")
-    app.include_router(notes.router, prefix="/api")
+    app.include_router(router)
     return app
 
 
