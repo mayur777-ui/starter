@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Trash2, Search, FolderOpen, HardDrive } from "lucide-react";
 import { api } from "../api";
 
 type Note = {
@@ -11,127 +10,103 @@ type Note = {
 };
 
 export function NoteList() {
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [q, setQ] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [notes, setNotes] = useState<Note[] | Error | null>(null);
+  const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
 
-  async function refresh(signal?: AbortSignal) {
-    setLoading(true);
-    setError("");
+  async function refresh() {
+    setNotes(null);
     try {
-      setNotes(await api<Note[]>("notes", { signal }));
+      setNotes(await api<Note[]>("notes"));
     } catch {
-      if (!signal?.aborted)
-        setError("Couldn’t load your notes. Check the backend and try again.");
-    } finally {
-      if (!signal?.aborted) setLoading(false);
+      setNotes(
+        new Error("Couldn’t load your notes. Check the backend and try again."),
+      );
     }
   }
   useEffect(() => {
-    const controller = new AbortController();
-    void refresh(controller.signal);
-    return () => controller.abort();
+    void refresh();
   }, []);
 
   async function remove(note: Note) {
     if (!confirm("Delete “" + note.title + "”?")) return;
-    setLoading(true);
+    setNotes(null);
     setNotice("");
     try {
       await api("notes/" + note.id, { method: "DELETE" });
-      setQ("");
+      setQuery("");
     } catch (e) {
       setNotice(e instanceof Error ? e.message : "Could not delete note.");
     }
     await refresh();
   }
-  const filtered = notes.filter((n) =>
-    (n.title + " " + n.summary).toLowerCase().includes(q.toLowerCase()),
-  );
-  return (
-    <section className="min-w-0 border-t border-stone-300 pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-2 lg:pl-12">
-      <h2 className="font-serif text-3xl tracking-tight">Recent notes</h2>
-      <p className="mt-2 flex gap-1.5 items-center text-sm text-stone-600">
-        <HardDrive size={14} />
-        Stored on this device
-      </p>
-      {notice && (
-        <p role="alert" className="py-3 text-orange-900">
-          {notice}
-        </p>
-      )}
-      {loading ? (
-        <p role="status" className="py-5">
-          Loading notes…
-        </p>
-      ) : error ? (
-        <div role="alert" className="py-5">
-          <p>{error}</p>
-          <button
-            className="py-3 text-blue-800 underline"
-            onClick={() => void refresh()}
-          >
+
+  function content() {
+    if (notes === null) return <p role="status">Loading notes…</p>;
+    if (notes instanceof Error)
+      return (
+        <div role="alert">
+          {notes.message}{" "}
+          <button className="py-2 underline" onClick={refresh}>
             Retry
           </button>
         </div>
-      ) : (
-        <>
-          {notes.length > 0 && (
-            <label className="mt-6 flex items-center gap-2 border-b border-stone-400 py-2">
-              <Search size={18} />
-              <input
-                type="search"
-                className="min-w-0 flex-1"
-                placeholder="Search recent notes"
-                aria-label="Search notes"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-              />
-            </label>
-          )}
-          {!notes.length && (
-            <div className="mt-7 rounded-xl bg-[#f2ebde] px-6 py-10 text-center">
-              <FolderOpen
-                size={46}
-                strokeWidth={1.4}
-                fill="#f2ca84"
-                className="mx-auto text-amber-950"
-              />
-              <h3 className="mt-4 font-serif text-2xl">No notes yet</h3>
-              <p className="mt-2 text-sm text-stone-700">
-                Your first saved note will appear here.
-              </p>
+      );
+    if (!notes.length)
+      return (
+        <p className="border-l-2 border-orange-600 pl-4 text-stone-600">
+          No notes yet
+        </p>
+      );
+    const match = query.trim().toLowerCase();
+    const results = notes.filter((n) =>
+      (n.title + " " + n.summary).toLowerCase().includes(match),
+    );
+    return (
+      <>
+        <input
+          type="search"
+          aria-label="Search notes"
+          className="w-full border-b border-stone-400 py-2"
+          placeholder="Search recent notes"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        {!results.length && <p className="py-5">No matching notes</p>}
+        {results.map((n) => (
+          <article
+            key={n.id}
+            className="border-b border-stone-300 py-4 [overflow-wrap:anywhere]"
+          >
+            <div className="flex items-center justify-between gap-2 text-sm text-stone-600">
+              <span>
+                {n.mode} ·{" "}
+                {new Date(n.created.replace(" ", "T") + "Z").toLocaleString()}
+              </span>
+              <button
+                className="py-3 text-red-800 hover:underline"
+                aria-label={"Delete " + n.title}
+                onClick={() => remove(n)}
+              >
+                Delete
+              </button>
             </div>
-          )}
-          {notes.length > 0 && q && !filtered.length && (
-            <p className="py-6">No matching notes</p>
-          )}
-          {filtered.map((n) => (
-            <article
-              key={n.id}
-              className="py-5 border-b border-stone-300 [overflow-wrap:anywhere]"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <small className="text-stone-600">
-                  {n.mode} ·{" "}
-                  {new Date(n.created.replace(" ", "T") + "Z").toLocaleString()}
-                </small>
-                <button
-                  className="p-3 hover:text-red-800"
-                  aria-label={"Delete " + n.title}
-                  onClick={() => void remove(n)}
-                >
-                  <Trash2 size={17} />
-                </button>
-              </div>
-              <h3 className="font-semibold text-lg mb-2">{n.title}</h3>
-              <p className="whitespace-pre-wrap text-stone-700">{n.summary}</p>
-            </article>
-          ))}
-        </>
+            <h3 className="mb-2 text-lg font-semibold">{n.title}</h3>
+            <p className="whitespace-pre-wrap text-stone-700">{n.summary}</p>
+          </article>
+        ))}
+      </>
+    );
+  }
+  return (
+    <section className="min-w-0 border-t border-stone-300 pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-2">
+      <h2 className="mb-6 font-serif text-3xl tracking-tight">Recent notes</h2>
+      {notice && (
+        <p role="alert" className="mb-3 text-orange-900">
+          {notice}
+        </p>
       )}
+      {content()}
     </section>
   );
 }
