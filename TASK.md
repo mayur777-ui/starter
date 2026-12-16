@@ -22,6 +22,8 @@ Replace these with observable checks for this brief. Mark only verified items co
 - [ ] Core action produces the expected result.
 - [ ] A likely failure gives the user a way to recover.
 - [ ] Required deliverables work from a fresh start.
+- [ ] Main action and outcome are clear on mobile and desktop.
+- [ ] Each change serves a requirement, prevents a failure or keeps the code maintainable.
 
 ## Resume here
 

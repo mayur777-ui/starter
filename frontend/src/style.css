@@ -1,7 +1,7 @@
 @import "tailwindcss";
 body {
-  background: #f6f6f1;
-  color: #162e29;
+  background: #faf9f6;
+  color: #1c263d;
   font-family: Arial, sans-serif;
 }
 button,
@@ -14,10 +14,14 @@ button:disabled {
 }
 input,
 textarea {
-  accent-color: #156d53;
+  accent-color: #1e40af;
 }
 :focus-visible,
 label:has(input[type="file"]:focus-visible) {
-  outline: 3px solid #35a683;
+  outline: 3px solid #1d4ed8;
   outline-offset: 2px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #626875;
 }

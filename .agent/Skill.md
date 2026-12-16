@@ -20,4 +20,4 @@ For shorter or longer tasks scale the checkpoints, keeping roughly the final fif
 
 ## Finish
 
-Run the checks in [instruction.md](../instruction.md). Demonstrate the original input, the result and one recovery path. Explain one tradeoff and name any mocked or unverified part. Update the handoff in TASK.md at milestones or before switching tools.
+Review the rendered user journey and the changed lines. Cut anything that adds work without improving the outcome. Run the checks in [instruction.md](../instruction.md). Demonstrate the original input, the result and one recovery path. Explain one tradeoff and name any mocked or unverified part. Update the handoff in TASK.md at milestones or before switching tools.
