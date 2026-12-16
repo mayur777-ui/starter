@@ -16,6 +16,10 @@ The demo must work without credentials. Default to a 320-character excerpt and l
 
 Support text PDFs up to 30 pages, UTF-8 TXT and CSV. Limit processing to 5 MB and 50,000 extracted characters. This local parser has no OCR or isolation. Add ingress limits and isolated workers before exposing uploads publicly.
 
+## 005 · FastAPI package and setup — accepted
+
+Keep feature-specific routes, models, services and SQL separate under backend/app/. Initialize the sample table once during application startup. This adds small modules but lets a new prototype replace the sample without rewriting connection handling. The root npm scripts select a repository-local virtual environment. Keep Python dependencies in backend/requirements.txt and include them from the root file to avoid maintaining duplicate lists.
+
 ## Adding decisions
 
 Append the next number, title, status, reason, choice, tradeoffs and conditions for revisiting it. Link superseded entries by number.

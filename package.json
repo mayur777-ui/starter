@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k \"python -m uvicorn backend.main:app --reload --reload-dir backend\" \"vite\"",
+    "setup": "node scripts/run.mjs setup",
+    "dev": "node scripts/run.mjs dev",
+    "dev:servers": "concurrently -k \"python -m uvicorn backend.app.main:app --reload --reload-dir backend/app\" \"vite\"",
     "build": "tsc --noEmit && vite build",
-    "test": "python -m unittest discover -s backend"
+    "test": "node scripts/run.mjs test"
   },
   "dependencies": {
     "lucide-react": "^0.545.0",
