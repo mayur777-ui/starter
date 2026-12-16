@@ -1,5 +1,7 @@
 # Decision log
 
+These choices describe the starter. Retain only what serves the current brief. Track temporary scope cuts and progress in [TASK.md](TASK.md).
+
 ## 001 · Separate React and FastAPI processes — accepted
 
 The prototype needs Python document tooling and a typed browser interface. Vite proxies /api locally so the browser uses one origin. Deployment will require a reverse proxy or a different hosting setup.
@@ -22,4 +24,4 @@ Keep feature-specific routes, models, services and SQL separate under backend/ap
 
 ## Adding decisions
 
-Append the next number, title, status, reason, choice, tradeoffs and conditions for revisiting it. Link superseded entries by number.
+Record a choice here only if it changes how future contributors should build or run the project. Use one short entry with the next number, choice, reason, tradeoff and when to reconsider. Reference any decision it replaces.

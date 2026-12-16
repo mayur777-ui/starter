@@ -2,6 +2,14 @@
 
 React, TypeScript and Tailwind on Vite, with FastAPI and SQLite. The replaceable demo imports a document, previews editable text and saves searchable notes. Local mode needs no key.
 
+## Start a new prototype
+
+Give the coding assistant the brief and available time in chat or paste them into [TASK.md](TASK.md). Use this prompt in tools that do not automatically load [AGENTS.md](AGENTS.md).
+
+> Read AGENTS.md and TASK.md. Use the brief below. Identify what to reuse, replace and defer. Build the most important user action first, verify it in the browser and keep the handoff current. Report anything that still uses sample data.
+
+For a new brief, clear stale task details after preserving any work you need. For an ongoing brief, resume from the last verified check. The [timed workflow](.agent/Skill.md) is a Markdown guide and needs no installation.
+
 ## First run
 
 Install Python 3.12 with SQLite 3.35+ and Node.js 22.12+ or 24 with npm. From the repository root on Windows, macOS or Linux run
@@ -37,9 +45,4 @@ Copy .env.example to .env in the root. Supply an OpenAI-compatible chat completi
 
 ## Adapt and verify
 
-- Replace the sample screen in frontend/src/main.tsx and keep requests in frontend/src/api.ts.
-- Wire routers and lifespan hooks in backend/app/main.py. Use api/ for HTTP routes, schemas/ for Pydantic models, services/ for AI and parsing, core/ for configuration and db/ for persistence.
-- SQLite creates backend/workspace.db and the notes table on startup. To replace the notes example, remove its router registration and initialization from main.py, then replace its API, schema, database module, tests and UI.
-- Keep API tests in backend/tests/.
-- Run `npm test` for isolated API tests and `npm run build` for type checking and a frontend build. The built assets still need a server routing /api to FastAPI.
-- See [workflow](.agent/Skill.md), [maintenance](instruction.md) and [decisions](decision.md).
+Use the [code map](instruction.md) to replace sample features. Run `npm test` for isolated API tests and `npm run build` for type checking and a frontend build. Built assets need a server routing /api to FastAPI. See the [decision log](decision.md) for tradeoffs.

@@ -1,12 +1,23 @@
-# Prototype workflow
+# Timed prototype workflow
 
-Read instruction.md and decision.md before changing the project.
+Use the actual deadline. If the window is 2–3 hours, plan for two until more time is confirmed. These are targets for elapsed time, not waiting periods.
 
-1. Identify one user, one task and the observable result. Write a realistic sample and one failure case. Check which tools and prepared code the task permits.
-2. Sketch the smallest input and response. Add a Pydantic model and a matching TypeScript type. Keep routes under /api to use the Vite proxy.
-3. Implement the main action in backend/app/services/, expose it through backend/app/api/ and register the router in backend/app/main.py and call it through frontend/src/api.ts. Replace the example notes screen when it no longer fits.
-4. Run one example through the browser before adding optional features. Preserve the input on failure and surface a useful error.
-5. Test malformed input, empty output and an unavailable provider. Verify the demo with synthetic data. Run npm test and npm run build.
-6. Record consequential choices in decision.md. For handoff, show the working flow, one limitation and how you verified it.
+| Elapsed | Deliverable for a two-hour session |
+| --- | --- |
+| 0–5 min | Distill the brief into one concrete example in [TASK.md](../TASK.md). List mandatory outcomes and choose the riskiest dependency to test first. |
+| 5–15 min | Start the app. Try one real input against that dependency. Agree on the smallest data shape the screen needs. |
+| 15–60 min | Make one action work from input to visible result. Check it in the browser. A temporary fixture can unblock UI work. Label it and replace it before claiming integration. |
+| 60–95 min | Finish remaining required behavior. Exercise a bad input. Add one useful improvement only if required checks pass. |
+| 95–120 min | Stop optional work. Test, fix blocking defects, restart and rehearse a one-minute demo. |
 
-For a two-hour exercise, reserve the last 25 minutes for testing and a short walkthrough. Remove unused sample features before presenting.
+For shorter or longer tasks scale the checkpoints, keeping roughly the final fifth for verification. On a change of brief, update the affected check and preserve working code. If a dependency fails, isolate it and continue on independent work. A fallback that misses a mandatory requirement stays marked incomplete.
+
+## Choose the shortest path
+
+- Scheduling example — enter availability, compute overlaps and show valid slots. Test touching boundaries. Skip uploads, storage and AI unless requested.
+- Analytics example — parse structured CSV rows, calculate one metric and show its source rows. Check a known total. Avoid using flattened preview text for calculations.
+- Document example — reuse extraction, validate the requested fields and show supporting text. Mark missing evidence explicitly. Check unreadable input.
+
+## Finish
+
+Run the checks in [instruction.md](../instruction.md). Demonstrate the original input, the result and one recovery path. Explain one tradeoff and name any mocked or unverified part. Update the handoff in TASK.md at milestones or before switching tools.
