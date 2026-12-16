@@ -1,0 +1,21 @@
+# Decision log
+
+## 001 · Separate React and FastAPI processes — accepted
+
+The prototype needs Python document tooling and a typed browser interface. Vite proxies /api locally so the browser uses one origin. Deployment will require a reverse proxy or a different hosting setup.
+
+## 002 · Local SQLite via sqlite3 — accepted
+
+A single laptop needs persistence with no external services. A short connection per query and explicit SQL keep setup small. Move to migrations and a managed database before concurrent multi-user operation.
+
+## 003 · Explicit AI opt-in — accepted
+
+The demo must work without credentials. Default to a 320-character excerpt and label it accurately. The optional provider receives full input only when the checkbox is selected. Enforce output shape and report upstream failures. Review data handling before using real records.
+
+## 004 · Small document limits — accepted
+
+Support text PDFs up to 30 pages, UTF-8 TXT and CSV. Limit processing to 5 MB and 50,000 extracted characters. This local parser has no OCR or isolation. Add ingress limits and isolated workers before exposing uploads publicly.
+
+## Adding decisions
+
+Append the next number, title, status, reason, choice, tradeoffs and conditions for revisiting it. Link superseded entries by number.

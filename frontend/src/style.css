@@ -1,0 +1,23 @@
+@import "tailwindcss";
+body {
+  background: #f6f6f1;
+  color: #162e29;
+  font-family: Arial, sans-serif;
+}
+button,
+label:has(input[type="file"]) {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+input,
+textarea {
+  accent-color: #156d53;
+}
+:focus-visible,
+label:has(input[type="file"]:focus-visible) {
+  outline: 3px solid #35a683;
+  outline-offset: 2px;
+}
