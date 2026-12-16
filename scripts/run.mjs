@@ -4,7 +4,8 @@ import { resolve } from "node:path";
 
 process.chdir(resolve(import.meta.dirname, ".."));
 const windows = process.platform === "win32";
-const python = resolve(".venv", windows ? "Scripts/python.exe" : "bin/python");
+const venv = resolve("backend", ".venv");
+const python = resolve(venv, windows ? "Scripts/python.exe" : "bin/python");
 const vite = resolve("frontend/node_modules/vite/bin/vite.js");
 
 function run(command, args, options = {}) {
@@ -53,7 +54,7 @@ function dev() {
 switch (process.argv[2]) {
   case "setup":
     if (!existsSync(python)) {
-      run(process.env.PYTHON || (windows ? "python" : "python3"), ["-m", "venv", ".venv"]);
+      run(process.env.PYTHON || (windows ? "python" : "python3"), ["-m", "venv", venv]);
     }
     run(python, ["-m", "pip", "install", "-r", "backend/requirements.txt"]);
     run("npm", ["ci"], { cwd: "frontend", shell: windows });
