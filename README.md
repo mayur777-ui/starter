@@ -11,21 +11,23 @@ node scripts/run.mjs setup
 node scripts/run.mjs dev
 ```
 
-Setup creates .venv, installs backend/requirements.txt and runs npm ci inside frontend using its lockfile. It requires internet access and replaces frontend/node_modules. No environment activation or .env file is needed. Run setup again after dependency changes. For later starts use only node scripts/run.mjs dev. Keep ports 5173 and 8000 free.
+Setup creates `backend/.venv`, installs backend/requirements.txt and runs npm ci inside frontend using its lockfile. It requires internet access and replaces frontend/node_modules. No environment activation or `backend/.env` file is needed for local mode. Run setup again after dependency changes. For later starts use only node scripts/run.mjs dev. Keep ports 5173 and 8000 free.
 
 On Windows make sure python --version reports the right version. On macOS/Linux the launcher uses python3. Set PYTHON to your Python executable before setup if needed.
+
+If updating an older checkout, run setup again to create the backend virtual environment rather than moving the old one. If you already use optional AI, move your existing root `.env` to `backend/.env` without overwriting an existing file.
 
 ### Backend only
 
 From the project root on Windows PowerShell run
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --reload-dir backend/app
+python -m venv backend/.venv
+.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\backend\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --reload-dir backend/app
 ```
 
-On macOS/Linux use python3 for the first command and .venv/bin/python for the other two. The root requirements.txt includes backend/requirements.txt for compatibility. Edit dependency versions in the backend file only.
+On macOS/Linux use python3 for the first command and `backend/.venv/bin/python` for the other two. Edit dependency versions in `backend/requirements.txt`.
 
 ### Quick check
 
@@ -40,7 +42,7 @@ Open [Folio](http://127.0.0.1:5173) and [API docs](http://127.0.0.1:8000/docs). 
 
 ## Optional AI
 
-Copy .env.example to .env in the root. Supply an OpenAI-compatible chat completions URL supporting JSON object mode, model name and API key. Restart both servers. Selecting the checkbox sends the full edited text to the configured service, which may charge per request. Use synthetic or approved data. The app has no login and is intended for localhost.
+Copy `backend/.env.example` to `backend/.env`. Supply an OpenAI-compatible chat completions URL supporting JSON object mode, model name and API key. Restart both servers. Selecting the checkbox sends the full edited text to the configured service, which may charge per request. Use synthetic or approved data. The app has no login and is intended for localhost.
 
 Call these synchronous helpers from a regular FastAPI `def` route, outside database transactions. Use `generate_text(prompt, text)` for free text. For a typed result, supply a Pydantic model.
 
