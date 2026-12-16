@@ -7,11 +7,11 @@ React, TypeScript and Tailwind on Vite, with FastAPI and SQLite. The replaceable
 Install Python 3.12 with SQLite 3.35+ and Node.js 22.12+ or 24 with npm. From the repository root on Windows, macOS or Linux run
 
 ```sh
-npm run setup
-npm run dev
+node scripts/run.mjs setup
+node scripts/run.mjs dev
 ```
 
-Setup creates .venv, installs backend/requirements.txt and runs npm ci using the lockfile. It requires internet access and replaces node_modules. No environment activation or .env file is needed. Run setup again after dependency changes. For later starts use only npm run dev. Keep ports 5173 and 8000 free.
+Setup creates .venv, installs backend/requirements.txt and runs npm ci inside frontend using its lockfile. It requires internet access and replaces frontend/node_modules. No environment activation or .env file is needed. Run setup again after dependency changes. For later starts use only node scripts/run.mjs dev. Keep ports 5173 and 8000 free.
 
 On Windows make sure python --version reports the right version. On macOS/Linux the launcher uses python3. Set PYTHON to your Python executable before setup if needed.
 
@@ -73,4 +73,4 @@ Give the assistant your brief and time limit in chat. If it needs an explicit st
 - **Build** — Read [AGENTS.md](AGENTS.md) and the [prototype workflow](.agent/prototype.md). Identify what to reuse, replace and defer. Build the main action first and verify it in the browser.
 - **Review** — Read the [review guide](.agent/review.md). Review this branch against the brief and report findings without editing.
 
-Use `npm run build` for type checking and a frontend build. Use `npm run format` to format frontend sources.
+Use `npm --prefix frontend run build` for type checking and a frontend build. Use `npm --prefix frontend run format` to format frontend sources.

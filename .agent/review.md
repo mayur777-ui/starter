@@ -37,7 +37,7 @@ For each, record evidence, a gap or why it does not apply. Follow actual imports
 
 ## Walkthrough
 
-In a disposable copy run `npm run setup`, then `npm run build` and `npm run dev`. Check both server logs and the browser. For Folio, save a synthetic note, reload, search, try an unreadable file with a draft present, recover, and delete only your own sample. Check an unavailable API and a missing provider. For a different product, substitute its primary action and likely failure. Stop only processes you started. Record any reused environment or skipped step.
+In a disposable copy run `node scripts/run.mjs setup`, then `npm --prefix frontend run build` and `node scripts/run.mjs dev`. Check both server logs and the browser. For Folio, save a synthetic note, reload, search, try an unreadable file with a draft present, recover, and delete only your own sample. Check an unavailable API and a missing provider. For a different product, substitute its primary action and likely failure. Stop only processes you started. Record any reused environment or skipped step.
 
 ## Report
 
