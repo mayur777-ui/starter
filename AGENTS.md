@@ -33,4 +33,4 @@ For a different domain, follow the [Folio removal steps](README.md#replace-folio
 
 - Show the primary action immediately. Handle pending, empty, success and error states. Preserve inputs on failure.
 - Use synthetic data. Keep keys server-side. Treat uploads and model output as untrusted. Confirm permission before sending data externally. Label local, simulated and live results accurately.
-- Run `npm run dev` from the root. Walk through the main action and one recovery path in the browser. For UI changes, run `npm run build`.
+- Run `node scripts/run.mjs dev` from the root. Walk through the main action and one recovery path in the browser. For UI changes, run `npm --prefix frontend run build`.
