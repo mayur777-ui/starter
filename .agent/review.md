@@ -5,11 +5,11 @@ description: Review a timed full-stack prototype or starter before a demo or mer
 
 # Prototype review
 
-Invoke with **Read reviews/skill.md and review the current branch for a two-hour prototype.** Add the brief, time remaining or PR number if available.
+Invoke with **Read .agent/review.md and review the current branch for a two-hour prototype.** Add the brief, time remaining or PR number if available.
 
 ## Establish scope
 
-1. Identify the branch, commit, base and local edits. Read AGENTS.md, the brief in TASK.md or chat, and relevant setup and decision notes. Check the diff and the surrounding code. Treat a blank brief as a request to review the starter itself.
+1. Identify the branch, commit, base and local edits. Read AGENTS.md, the latest brief, any current handoff and the relevant README sections. Check the diff and the surrounding code. Treat a blank brief as a request to review the starter itself.
 2. Name one user, action and observable outcome. If time is short, check startup and that journey first. State what could not be covered.
 3. Keep the review read-only. Use a disposable copy, fresh local data, synthetic inputs and no live credentials. Preserve user edits and databases. Do not add tests, modify dependencies in the source tree, publish, merge or implement fixes during review.
 
@@ -29,7 +29,7 @@ For each, record evidence, a gap or why it does not apply. Follow actual imports
 10. **Dependencies** — Map each direct dependency to an import, build step or developer command. Check setup cost and lockfiles. Identify optional dependencies that block unrelated tasks.
 11. **Safety and recovery** — Check secrets, uploads, privacy, validation and irreversible actions. Use harmless malformed fixtures. Never print secrets or send private data.
 12. **Performance** — Inspect repeated calls, unnecessary work on typing, blocking dependencies and payload size. Measure before claiming a slowdown.
-13. **Agent instructions** — Compare AGENTS.md, .agent/Skill.md, instruction.md, decision.md, TASK.md and README.md against actual commands and files. Flag conflicts, stale examples or duplicated work.
+13. **Agent instructions** — Compare AGENTS.md, .agent/prototype.md, .agent/review.md and README.md against actual commands and files. Flag conflicts, stale examples or duplicated work.
 14. **Adaptability** — For screening, ATS, scheduling, HR chat, analytics, workflow automation and a non-AI app, name what survives, what changes and the first blocker. Distinguish a walkthrough from a completed build.
 15. **Developer experience** — Locate where to change a field, add one endpoint and replace the screen. Count unrelated files that must change.
 16. **Interview defense** — Ask why a choice fits the time limit, what was built during the session and what evidence supports the demo. Give one honest limitation.

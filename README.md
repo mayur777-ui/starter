@@ -2,14 +2,6 @@
 
 React, TypeScript and Tailwind on Vite, with FastAPI and SQLite. The replaceable demo imports a document, previews editable text and saves searchable notes. Local mode needs no key.
 
-## Start a new prototype
-
-Give the coding assistant the brief and available time in chat or paste them into [TASK.md](TASK.md). Use this prompt in tools that do not automatically load [AGENTS.md](AGENTS.md).
-
-> Read AGENTS.md and TASK.md. Use the brief below. Identify what to reuse, replace and defer. Build the most important user action first, verify it in the browser and keep the handoff current. Report anything that still uses sample data.
-
-For a new brief, clear stale task details after preserving any work you need. For an ongoing brief, resume from the last verified check. The [timed workflow](.agent/Skill.md) is a Markdown guide and needs no installation.
-
 ## First run
 
 Install Python 3.12 with SQLite 3.35+ and Node.js 22.12+ or 24 with npm. From the repository root on Windows, macOS or Linux run
@@ -39,6 +31,13 @@ On macOS/Linux use python3 for the first command and .venv/bin/python for the ot
 
 Open [Folio](http://127.0.0.1:5173) and [API docs](http://127.0.0.1:8000/docs). Click **Try sample**, save the excerpt, refresh, search for “pilot” and delete the note. Try uploading a small UTF-8 CSV, TXT or text PDF. Notes show the latest 100 entries. SQLite stores titles, output and timestamps in backend/workspace.db. No original files are retained by the app.
 
+## Architecture
+
+- Vite proxies `/api` to FastAPI during development. This keeps browser requests on one origin. A deployed build needs its own API routing.
+- Run from the root so Python resolves `backend.app`. Keep dependencies in `backend/requirements.txt`. The scripts select the local virtual environment.
+- SQLite keeps the demo self-contained. Folio uses increasing IDs to prevent stale tabs from deleting replacement notes. After a write, one extra read refreshes the list.
+- Imports support text PDFs up to 30 pages, UTF-8 TXT and CSV. Limits are 5 MB and 50,000 extracted characters. Scans require OCR. Local mode saves the first 320 characters.
+
 ## Optional AI
 
 Copy .env.example to .env in the root. Supply an OpenAI-compatible chat completions URL supporting JSON object mode, model name and API key. Restart both servers. Selecting the checkbox sends the full edited text to the configured service, which may charge per request. Use synthetic or approved data. The app has no login and is intended for localhost.
@@ -67,6 +66,11 @@ Validation checks the shape of the response. Verify factual claims against the i
 
 If keeping Folio, startup upgrades the original notes table in a transaction to prevent deleted note IDs from being reused. Back up any custom database before starting. The upgrade rejects unrecognized legacy schemas.
 
-## Adapt and verify
+## Work with a coding assistant
 
-Use the [code map](instruction.md) to replace sample features. Use the quick check above to verify the running app. Run `npm run build` for type checking and a frontend build. Built assets need a server routing /api to FastAPI. Use `npm run format` to format frontend sources. For a pre-demo review, ask your assistant to read [reviews/skill.md](reviews/skill.md). See the [decision log](decision.md) for tradeoffs.
+Give the assistant your brief and time limit in chat. If it needs an explicit starting point, use one of these prompts.
+
+- **Build** — Read [AGENTS.md](AGENTS.md) and the [prototype workflow](.agent/prototype.md). Identify what to reuse, replace and defer. Build the main action first and verify it in the browser.
+- **Review** — Read the [review guide](.agent/review.md). Review this branch against the brief and report findings without editing.
+
+Use `npm run build` for type checking and a frontend build. Use `npm run format` to format frontend sources.

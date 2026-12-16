@@ -4,7 +4,7 @@ Use the actual deadline. If the window is 2–3 hours, plan for two until more t
 
 | Elapsed | Deliverable for a two-hour session |
 | --- | --- |
-| 0–5 min | Distill the brief into one concrete example in [TASK.md](../TASK.md). List mandatory outcomes and choose the riskiest dependency to try first. |
+| 0–5 min | Distill the brief into one concrete example with an expected result. List mandatory outcomes and choose the riskiest dependency to try first. |
 | 5–15 min | Start the app. Try one real input against that dependency. Agree on the smallest data shape the screen needs. |
 | 15–60 min | Make one action work from input to visible result. Check it in the browser. A temporary fixture can unblock UI work. Label it and replace it before claiming integration. |
 | 60–95 min | Finish remaining required behavior. Exercise a bad input. Add one useful improvement only if required checks pass. |
@@ -20,4 +20,13 @@ For shorter or longer tasks scale the checkpoints, keeping roughly the final fif
 
 ## Finish
 
-Review the rendered user journey and the changed lines. Cut anything that adds work without improving the outcome. Run the checks in [instruction.md](../instruction.md). Demonstrate the original input, the result and one recovery path. Explain one tradeoff and name any mocked or unverified part. Update the handoff in TASK.md at milestones or before switching tools.
+Review the rendered user journey and the changed lines. Cut anything that adds work without improving the outcome. Run the checks in [AGENTS.md](../AGENTS.md#before-the-demo). Demonstrate the original input, the result and one recovery path. Explain one tradeoff and name any mocked or unverified part.
+
+## Optional handoff
+
+Keep progress in chat for a single session. When switching tools or pausing a build, create or update `TASK.md` at the repository root only if a handoff is useful. Preserve unrelated work and omit private data. Keep it short.
+
+- Brief, remaining time and required deliverables
+- Example input → expected result
+- Last verified action and observed result
+- Next file to edit, blockers and unverified behavior
