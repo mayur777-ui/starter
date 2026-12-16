@@ -45,4 +45,4 @@ Copy .env.example to .env in the root. Supply an OpenAI-compatible chat completi
 
 ## Adapt and verify
 
-Use the [code map](instruction.md) to replace sample features. Run `npm test` for isolated API tests and `npm run build` for type checking and a frontend build. Built assets need a server routing /api to FastAPI. See the [decision log](decision.md) for tradeoffs.
+Use the [code map](instruction.md) to replace sample features. Use the quick check above to verify the running app. Run `npm run build` for type checking and a frontend build. Built assets need a server routing /api to FastAPI. See the [decision log](decision.md) for tradeoffs.

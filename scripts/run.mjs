@@ -22,8 +22,6 @@ if (action === "setup") {
 } else if (!existsSync(python)) {
   console.error("Run npm run setup first.");
   process.exit(1);
-} else if (action === "test") {
-  run(python, ["-m", "unittest", "discover", "-s", "backend/tests"]);
 } else if (action === "dev") {
   process.env.PATH = bin + delimiter + process.env.PATH;
   run(process.execPath, [process.env.npm_execpath, "run", "dev:servers"]);

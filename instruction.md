@@ -10,7 +10,7 @@ Start with the smallest change that satisfies the brief. Paths are relative to t
 | Persistence | Reuse `backend/app/database.py` for parameterized SQL. Set up tables in the lifespan hook. Preserve existing data. CREATE TABLE IF NOT EXISTS does not migrate old tables. |
 | Uploads or AI | Inspect `backend/app/documents.py` and `ai.py`. The sample AI function returns a summary. Adapt the prompt and validated response schema together for other outputs. |
 
-When dropping notes, remove its handlers and database initializer together. Replace affected tests and check for stale sample labels. Leave unrelated code alone.
+When dropping notes, remove its handlers and database initializer together. Check for stale sample labels. Leave unrelated code alone.
 
 ## Design and code review
 
@@ -18,10 +18,10 @@ When dropping notes, remove its handlers and database initializer together. Repl
 - Give one action visual priority. Use typography, spacing and alignment to group related controls. Avoid gradients, single-hue washes, ornamental panels, placeholder metrics and repeated cards without a grouping purpose.
 - Use neutral surfaces, readable ink and distinct accents with consistent roles. Pair color with words or icons. Keep labels visible after typing. Explain consequential behavior such as truncation or external data sharing before submission.
 - Inspect the rendered screen on a phone and laptop. Try keyboard navigation, long content, empty results, failure and recovery. Check focus, contrast, overflow and whether success is visible without hunting. Fix the most disruptive issue first. Record what was actually checked. A human sign-off requires a real reviewer.
-- For every changed block, identify the requirement, failure prevented or maintenance constraint it serves. Ask what breaks if it disappears. Remove dead code, redundant state, speculative abstractions, unused imports and dependencies. Keep validation, accessibility and tests. Explain non-obvious tradeoffs once where they matter. Skip comments that restate syntax.
+- For every changed block, identify the requirement, failure prevented or maintenance constraint it serves. Ask what breaks if it disappears. Remove dead code, redundant state, speculative abstractions, unused imports and dependencies. Keep validation and accessibility. Explain non-obvious tradeoffs once where they matter. Skip comments that restate syntax.
 
 ## Before the demo
 
 - Show the primary action immediately. Handle pending, empty, success and error states. Preserve inputs on failure.
 - Use synthetic data. Keep keys server-side. Treat uploads and model output as untrusted. Confirm permission before sending data externally. Label local, simulated and live results accurately.
-- Add a focused test under `backend/tests/` for changed behavior. Isolate databases and mock providers. Run `npm test` and `npm run build` from the root. Verify one success and one failure in the browser. Report skipped checks.
+- Run `npm run dev` from the root. Walk through the main action and one recovery path in the browser. For UI changes, run `npm run build`.

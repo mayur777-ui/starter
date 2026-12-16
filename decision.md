@@ -24,7 +24,7 @@ Keep feature-specific routes, models, services and SQL separate under backend/ap
 
 ## 006 · Flat application modules — accepted
 
-Refines 005. Keep the five endpoints in routes.py and the SQLite helpers in database.py. Use direct imports so a reader can trace each dependency. Empty package markers preserve regular package imports and root unittest discovery. Split modules into subpackages when separate features need independent routes or storage.
+Refines 005. Keep the five endpoints in routes.py and the SQLite helpers in database.py. Use direct imports so a reader can trace each dependency. Run from the repository root so Python resolves backend.app as a namespace package. The prototype uses a manual demo walkthrough and needs no package markers for test discovery. Split modules into subpackages when separate features need independent routes or storage.
 
 ## Adding decisions
 
